@@ -78,3 +78,8 @@ export function oneLine(s, max = 120) {
   const t = (s || "").replace(/\s+/g, " ").trim();
   return t.length > max ? t.slice(0, max) + "…" : t;
 }
+
+/** Message text: truncated one-liner by default, or the complete text (newlines kept) with --full. */
+export function msgText(s, max, full) {
+  return full ? (s || "").trim() : oneLine(s, max);
+}
