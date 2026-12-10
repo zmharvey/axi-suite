@@ -21,7 +21,7 @@ commands[10]:
   (none)=whoami, search, channels, read, thread, file, catchup, send, auth, skill
 flags:
   --help, -v/-V/--version
-  --full   on search/read/thread/catchup: complete message text (default cuts to 140-160 chars)
+  --full   after search/read/thread/catchup: complete message text (default cuts to 140-160 chars)
 examples:
   slack-axi
   slack-axi search "deploy failed"
