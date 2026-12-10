@@ -31,7 +31,10 @@ export async function listFiles(q, { pageSize = 15, orderBy = "modifiedTime desc
   u.searchParams.set("orderBy", orderBy);
   u.searchParams.set("fields", FIELDS);
   u.searchParams.set("spaces", "drive");
-  u.searchParams.set("corpora", "user");
+  // Search My Drive AND shared/client drives — Pulse client files live in shared drives.
+  u.searchParams.set("corpora", "allDrives");
+  u.searchParams.set("includeItemsFromAllDrives", "true");
+  u.searchParams.set("supportsAllDrives", "true");
   return (await gfetch(u.toString())).files || [];
 }
 
